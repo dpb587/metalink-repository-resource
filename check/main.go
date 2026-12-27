@@ -58,6 +58,12 @@ func main() {
 		}
 	}
 
+	// metalinks are sorted newest-first so a check without a version returns only
+	// the latest, but Concourse expects versions oldest-first.
+	for i, j := 0, len(response)-1; i < j; i, j = i+1, j-1 {
+		response[i], response[j] = response[j], response[i]
+	}
+
 	err = json.NewEncoder(os.Stdout).Encode(response)
 	if err != nil {
 		api.Fatal("check: bad stdout: json", err)
